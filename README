@@ -1,0 +1,36 @@
+# Lab Auth Joins
+
+This project demonstrates different SQL JOINs in a Node.js environment with authentication. The endpoints under `/api/reports/...` show how JOINs work with users, roles, and profiles.
+
+## SQL JOINs Overview
+
+1. **INNER JOIN**  
+   Returns only the rows that have matching values in both tables.  
+   Example: `/reports/users-with-roles` → lists users with their assigned roles.
+
+2. **LEFT JOIN**  
+   Returns all rows from the left table and matched rows from the right table.  
+   Example: `/reports/users-with-profiles` → lists all users, including those without profiles.
+
+3. **RIGHT JOIN**  
+   Returns all rows from the right table and matched rows from the left table.  
+   Example: `/reports/roles-right-join` → lists all roles, including roles with no users.
+
+4. **FULL OUTER JOIN**  
+   Returns rows when there is a match in one of the tables.  
+   Example: `/reports/profiles-full-outer` → shows all users and all profiles, even if unmatched.
+
+5. **COMBINED JOINS / MULTIPLE TABLES**  
+   Returns data from multiple tables with specific conditions.  
+   Example: `/reports/user-role-combos` → lists all user-role combinations.
+
+6. **Additional Reports**  
+   - `/reports/referrals` → lists users along with referral relationships.  
+   - `/reports/latest-login` → shows users and their most recent login timestamps.
+
+## Usage
+
+1. Signup or login via `/api/auth/signup` or `/api/auth/login`.  
+2. Use the returned JWT as a Bearer token for `/api/reports/...` endpoints.  
+3. Each report endpoint demonstrates a specific JOIN type in SQL.
+
